@@ -4,10 +4,10 @@ import { useState, useTransition } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { AlertCircle, CheckCircle, Plus, Trash2 } from "lucide-react";
-import type { CapofingerQuestion } from "@/lib/capofinger-types";
+import { CAPOFINGER_DIFFICULTIES, type CapofingerQuestion } from "@/lib/capofinger-types";
 import { updateCapofingerSettings } from "../actions";
 
-const EMPTY_QUESTION: CapofingerQuestion = { question: "", correct: "", wrong1: "", wrong2: "" };
+const EMPTY_QUESTION: CapofingerQuestion = { question: "", correct: "", wrong1: "", wrong2: "", difficulty: "m" };
 
 export function CapofingerForm({ questions: initialQuestions }: { questions: CapofingerQuestion[] }) {
   const [questions, setQuestions] = useState<CapofingerQuestion[]>(initialQuestions);
@@ -38,6 +38,7 @@ export function CapofingerForm({ questions: initialQuestions }: { questions: Cap
         correct: q.correct.trim(),
         wrong1: q.wrong1.trim(),
         wrong2: q.wrong2.trim(),
+        difficulty: q.difficulty ?? "m",
       }))
       .filter((q) => q.question || q.correct || q.wrong1 || q.wrong2);
 
@@ -68,6 +69,18 @@ export function CapofingerForm({ questions: initialQuestions }: { questions: Cap
                 onChange={(e) => updateQuestion(index, "question", e.target.value)}
                 placeholder="Pregunta (ej: ¿Cuántos Mundiales ganó Argentina?)"
               />
+              <select
+                value={q.difficulty ?? "m"}
+                onChange={(e) => updateQuestion(index, "difficulty", e.target.value)}
+                className="h-9 rounded-md border border-input bg-transparent px-2 text-sm"
+                title="Dificultad"
+              >
+                {CAPOFINGER_DIFFICULTIES.map((d) => (
+                  <option key={d.value} value={d.value}>
+                    {d.label}
+                  </option>
+                ))}
+              </select>
               <Button
                 type="button"
                 variant="ghost"
@@ -126,7 +139,7 @@ export function CapofingerForm({ questions: initialQuestions }: { questions: Cap
 
       <div>
         <Button type="submit" disabled={isPending}>
-          {isPending ? "Guardando..." : "Guardar cambios"}
+          {isPending ? "Guardando..." : "Guardar preguntas generales"}
         </Button>
       </div>
     </form>

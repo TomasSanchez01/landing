@@ -4,6 +4,6 @@ import { getCapofingerSettings } from "@/lib/capofinger";
 export const dynamic = "force-dynamic";
 
 export async function GET() {
-  const { questions } = await getCapofingerSettings();
-  return NextResponse.json({ questions });
+  const { questions, clubs, clubQuestions } = await getCapofingerSettings();
+  return NextResponse.json({ questions, clubs, clubQuestions });
 }

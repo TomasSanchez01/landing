@@ -35,7 +35,7 @@ export default async function AdminHomePage() {
     "/admin/configuracion": null,
     "/admin/manual": settings ? (settings.manualUsuarioEnabled ? "Visible" : "Oculto") : null,
     "/admin/paginas": pages ? `${pages.length} creadas` : null,
-    "/admin/capofinger": capofinger ? `${capofinger.questions.length} preguntas` : null,
+    "/admin/capofinger": capofinger ? `${capofinger.questions.length + capofinger.clubQuestions.length} preguntas` : null,
   };
 
   return (

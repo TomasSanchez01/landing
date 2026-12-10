@@ -133,7 +133,7 @@ export async function updateManualContent(content: ManualContent) {
   revalidatePath("/manualdeusuario/info");
 }
 
-export async function updateCapofingerSettings(settings: CapofingerSettings) {
+export async function updateCapofingerSettings(settings: Partial<CapofingerSettings>) {
   await requireAdmin();
 
   await saveCapofingerSettings(settings);
